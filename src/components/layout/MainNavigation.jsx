@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import classes from './MainNavigation.module.css';
@@ -23,11 +23,21 @@ const LINKS = [
 
 const MainNavigation = () => {
   const [hoveredNavItem, setHoveredNavItem] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
     <header className={classes.header}>
       <div className={classes.logo}>
-        <h1>"Great Quotes"</h1>
+        <motion.h1
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          whileHover={
+            shouldReduceMotion ? undefined : { scale: 1.04, rotate: -1 }
+          }
+          transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+        >
+          "Great Quotes"
+        </motion.h1>
       </div>
 
       <nav className={classes.nav} onMouseLeave={() => setHoveredNavItem(null)}>
@@ -43,8 +53,8 @@ const MainNavigation = () => {
                 <motion.div
                   layoutId='hovered'
                   className={classes.hovered}
-                  initial={{ borderRadius: 32 }}
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  aria-hidden='true'
                 />
               )}
 

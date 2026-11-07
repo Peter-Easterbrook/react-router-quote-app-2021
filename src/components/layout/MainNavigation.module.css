@@ -59,6 +59,7 @@
 
 .hovered {
   border: 1px solid #96b6ee;
+  border-radius: 9999px;
   position: absolute;
   inset: 0;
   background: hsl(0deg 0% 100% / 0.2);
