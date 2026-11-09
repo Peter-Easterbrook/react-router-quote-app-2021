@@ -1,4 +1,7 @@
 .card {
+  /* Both needed by the pointer glow layer (see use-pointer-glow.jsx). */
+  position: relative;
+  isolation: isolate;
   padding: 1rem;
   margin: 1rem auto;
   box-shadow: var(--shadow-elevation-medium);

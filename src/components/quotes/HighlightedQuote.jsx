@@ -1,8 +1,15 @@
+import usePointerGlow from '../../hooks/use-pointer-glow';
 import classes from './HighlightedQuote.module.css';
 
-const HighlightedQuote = ({ latin, text, author }) => {
+// Million's auto mode compiles this into a static block, which drops the
+// spread pointer handlers the glow depends on.
+// million-ignore
+const HighlightedQuote =({ latin, text, author }) => {
+  const { glowHandlers, glowLayer } = usePointerGlow({ size: '28rem' });
+
   return (
-    <figure className={classes.quote}>
+    <figure className={classes.quote} {...glowHandlers}>
+      {glowLayer}
       <p>{latin}</p>
       <p>{text}</p>
       <figcaption>{author}</figcaption>

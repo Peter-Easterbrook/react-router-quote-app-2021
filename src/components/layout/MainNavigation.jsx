@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { FaArrowUp } from 'react-icons/fa';
+import { Link, NavLink, useLocation, useMatch } from 'react-router-dom';
 import classes from './MainNavigation.module.css';
 
 const LINKS = [
@@ -24,6 +25,13 @@ const LINKS = [
 const MainNavigation = () => {
   const [hoveredNavItem, setHoveredNavItem] = useState(null);
   const shouldReduceMotion = useReducedMotion();
+  const location = useLocation();
+
+  // The sort order lives in the URL (?sort=asc), so the nav can toggle it
+  // without sharing state with QuoteList. Only offered on the list page.
+  const isQuotesPage = useMatch('/quotes') !== null;
+  const isSortingAscending =
+    new URLSearchParams(location.search).get('sort') === 'asc';
 
   return (
     <header className={classes.header}>
@@ -63,6 +71,42 @@ const MainNavigation = () => {
               </NavLink>
             </li>
           ))}
+
+          {isQuotesPage && (
+            <li style={{ zIndex: hoveredNavItem === 'sort' ? 1 : 2 }}>
+              {hoveredNavItem === 'sort' && (
+                <motion.div
+                  layoutId='hovered'
+                  className={classes.hovered}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  aria-hidden='true'
+                />
+              )}
+
+              <Link
+                to={{
+                  pathname: '/quotes',
+                  search: `?sort=${isSortingAscending ? 'desc' : 'asc'}`,
+                }}
+                className={classes.sortLink}
+                onMouseEnter={() => setHoveredNavItem('sort')}
+              >
+                Sort {isSortingAscending ? 'Descending' : 'Ascending'}
+                <motion.span
+                  className={classes.sortIcon}
+                  aria-hidden='true'
+                  animate={{ rotate: isSortingAscending ? 180 : 0 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { type: 'spring', stiffness: 300, damping: 22 }
+                  }
+                >
+                  <FaArrowUp />
+                </motion.span>
+              </Link>
+            </li>
+          )}
         </ul>
       </nav>
     </header>

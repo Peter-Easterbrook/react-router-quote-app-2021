@@ -57,6 +57,21 @@
   opacity: 1;
 }
 
+.nav ul a.sortLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sortIcon {
+  display: inline-flex;
+}
+
+.sortIcon svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
 .hovered {
   border: 1px solid #96b6ee;
   border-radius: 9999px;

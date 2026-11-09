@@ -1,4 +1,7 @@
 .item {
+  /* Both needed by the pointer glow layer (see use-pointer-glow.jsx). */
+  position: relative;
+  isolation: isolate;
   display: flex;
   justify-content: space-between;
   align-items: center;
