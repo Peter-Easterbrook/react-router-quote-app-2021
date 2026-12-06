@@ -1,28 +1,28 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { BiExpand } from 'react-icons/bi';
 import { Link } from 'react-router-dom';
 import usePointerGlow, { LIGHT_CARD_GLOW } from '../../hooks/use-pointer-glow';
 import classes from './QuoteItem.module.css';
 
+// 'hidden' and 'show' are driven by QuoteList, which staggers them.
+const ITEM_VARIANTS = {
+  hidden: { opacity: 0, y: 12 },
+  show: { opacity: 1, y: 0 },
+};
+
 const QuoteItem = ({ latin, text, author, id }) => {
-  const shouldReduceMotion = useReducedMotion();
   const { glowHandlers, glowLayer } = usePointerGlow({
     color: LIGHT_CARD_GLOW,
     size: '16rem',
   });
 
+  // `layout` slides the card to its new place when the list is re-sorted.
   return (
     <motion.li
       className={classes.item}
-      layout={!shouldReduceMotion}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-      transition={{
-        layout: { type: 'spring', stiffness: 350, damping: 30 },
-        opacity: { duration: 0.2 },
-        y: { type: 'spring', stiffness: 350, damping: 24 },
-      }}
+      layout
+      variants={ITEM_VARIANTS}
+      whileHover={{ y: -4 }}
       {...glowHandlers}
     >
       {glowLayer}

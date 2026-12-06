@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'motion/react';
 import usePointerGlow from '../../hooks/use-pointer-glow';
 import LoadingSpinner from '../UI/LoadingSpinner';
 import classes from './QuoteForm.module.css';
@@ -8,7 +8,6 @@ const QuoteForm = ({ isLoading, error, onAddQuote }) => {
   const [author, setAuthor] = useState('');
   const [text, setText] = useState('');
   const [latin, setLatin] = useState('');
-  const shouldReduceMotion = useReducedMotion();
 
   const { glowHandlers, glowLayer } = usePointerGlow();
 
@@ -38,10 +37,9 @@ const QuoteForm = ({ isLoading, error, onAddQuote }) => {
   return (
     <motion.div
       className={classes.card}
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+      whileHover={{ y: -4 }}
       {...glowHandlers}
     >
       {glowLayer}

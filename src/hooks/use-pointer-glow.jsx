@@ -4,7 +4,7 @@ import {
   useMotionTemplate,
   useReducedMotion,
   useSpring,
-} from 'framer-motion';
+} from 'motion/react';
 
 const SPRING = { stiffness: 220, damping: 28 };
 
