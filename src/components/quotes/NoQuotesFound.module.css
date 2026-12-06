@@ -12,6 +12,7 @@
 .noquotes p {
   font-family: 'Raleway', sans-serif;
   color: #fff;
-  font-size: 3rem;
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  text-align: center;
   font-weight: 400;
 }

@@ -21,10 +21,12 @@
   transition: box-shadow 0.3s ease-out, border-color 0.3s ease-out;
 }
 
-.card:hover {
-  border-color: #c3d6f7;
-  box-shadow: 0 1.2rem 2.2rem -0.8rem hsl(var(--shadow-color) / 0.75),
-    0 0 1.5rem hsl(219deg 90% 70% / 0.18);
+@media (hover: hover) {
+  .card:hover {
+    border-color: #c3d6f7;
+    box-shadow: 0 1.2rem 2.2rem -0.8rem hsl(var(--shadow-color) / 0.75),
+      0 0 1.5rem hsl(219deg 90% 70% / 0.18);
+  }
 }
 
 .form {

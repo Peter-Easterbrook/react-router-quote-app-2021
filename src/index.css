@@ -44,6 +44,7 @@ body {
   text-rendering: optimizeSpeed;
   line-height: 1.5;
   min-height: 100vh;
+  min-height: 100dvh;
   overflow: auto;
   font-weight: 300;
   /* user-select: none; */
@@ -107,7 +108,7 @@ a {
 }
 
 .focused {
-  font-size: 3rem;
+  font-size: clamp(1.5rem, 6vw, 3rem);
   font-weight: bold;
   color: white;
 }
@@ -131,11 +132,13 @@ a {
   transition: var(--transition);
   /* font-size: clamp(0.5rem, 0.8vw, 0.7rem); */
 }
-.btn:hover {
-  background-color: #b5ccf6;
-  border-color: #091c41;
-  color: #091c41;
-  font-weight: 500;
+@media (hover: hover) {
+  .btn:hover {
+    background-color: #b5ccf6;
+    border-color: #091c41;
+    color: #091c41;
+    font-weight: 500;
+  }
 }
 .btn:active {
   transform: scale(0.9);
@@ -162,11 +165,13 @@ a {
   transition: var(--transition);
   /* font-size: clamp(0.5rem, 0.8vw, 0.7rem); */
 }
-.btn-icon:hover {
-  background-color: #b5ccf6;
-  border-color: #091c41;
-  color: #091c41;
-  font-weight: 500;
+@media (hover: hover) {
+  .btn-icon:hover {
+    background-color: #b5ccf6;
+    border-color: #091c41;
+    color: #091c41;
+    font-weight: 500;
+  }
 }
 .btn-icon:active {
   transform: scale(0.9);
@@ -196,9 +201,11 @@ a {
   box-shadow: var(--shadow-elevation-medium);
   text-shadow: var(--text-shadow);
 }
-.btn--flat:hover {
-  background-color: #82a7ee;
-  color: #091c41;
+@media (hover: hover) {
+  .btn--flat:hover {
+    background-color: #82a7ee;
+    color: #091c41;
+  }
 }
 .btn--flat:active {
   transform: scale(0.9);
@@ -211,7 +218,8 @@ btn:focus {
 
 @media screen and (max-width: 650px) {
   .btn {
-    font-size: clamp(0.5rem, 0.8vw, 0.7rem);
-    padding: 0.5rem 0.6rem;
+    /* Was clamp(0.5rem, 0.8vw, 0.7rem), which hit 8px on phones. */
+    font-size: 0.75rem;
+    padding: 0.6rem 0.9rem;
   }
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import usePointerGlow from '../../hooks/use-pointer-glow';
+import { MAX_AUTHOR_LENGTH, MAX_TEXT_LENGTH } from '../../lib/limits';
 import LoadingSpinner from '../UI/LoadingSpinner';
 import classes from './QuoteForm.module.css';
 
@@ -68,6 +69,7 @@ const QuoteForm = ({ isLoading, error, onAddQuote }) => {
             onChange={(event) => setAuthor(event.target.value)}
             placeholder='Gaius Julius Caesar'
             autoComplete='off'
+            maxLength={MAX_AUTHOR_LENGTH}
             required
           />
         </div>
@@ -81,6 +83,7 @@ const QuoteForm = ({ isLoading, error, onAddQuote }) => {
             className={classes.latin}
             value={latin}
             rows='3'
+            maxLength={MAX_TEXT_LENGTH}
             onChange={(event) => setLatin(event.target.value)}
             placeholder='Alea iacta est.'
           />
@@ -92,6 +95,7 @@ const QuoteForm = ({ isLoading, error, onAddQuote }) => {
             id='text'
             value={text}
             rows='3'
+            maxLength={MAX_TEXT_LENGTH}
             onChange={(event) => setText(event.target.value)}
             placeholder='The die has been cast.'
             required

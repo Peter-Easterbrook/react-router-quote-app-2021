@@ -27,9 +27,11 @@ const QuoteItem = ({ latin, text, author, id }) => {
     >
       {glowLayer}
       <figure>
-        <blockquote>
-          <p>{latin}</p>
-        </blockquote>
+        {latin && (
+          <blockquote>
+            <p>{latin}</p>
+          </blockquote>
+        )}
         <blockquote>
           <p>{text}</p>
         </blockquote>

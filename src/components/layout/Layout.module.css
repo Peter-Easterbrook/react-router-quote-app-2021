@@ -1,8 +1,10 @@
 .main {
   margin: auto;
-  padding: 3rem;
+  padding: clamp(0.75rem, 4vw, 3rem);
   width: auto;
   min-height: 100vh;
+  /* dvh follows phone address bars as they show and hide. */
+  min-height: 100dvh;
   /* background: rgb(57, 115, 224);
   background: linear-gradient(
     0deg,
@@ -15,20 +17,3 @@
   background-size: contain;
 }
 
-@media screen and (max-width: 768px) {
-  .main {
-    padding: 1.5rem;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .main {
-    padding: 1rem;
-  }
-}
-
-@media screen and (max-width: 400px) {
-  .main {
-    padding: 0.75rem;
-  }
-}

@@ -20,8 +20,8 @@
   color: white;
   border-radius: var(--border-radius);
   padding: clamp(1rem, 2.5vw, 3rem);
-  margin: 3rem auto;
-  width: 90%;
+  margin: clamp(1rem, 5vw, 3rem) auto;
+  width: min(100%, 90vw);
   max-width: 40rem;
   border: 1px solid #96b6ee;
   box-shadow: var(--shadow-elevation-medium);

@@ -44,6 +44,14 @@ const NavItem = ({ isHovered, children }) => (
 
 const MainNavigation = () => {
   const [hoveredNavItem, setHoveredNavItem] = useState(null);
+
+  // Only a real mouse moves the highlight: on a touch screen a tap would
+  // leave it stuck on the last link tapped, as there is no "leave".
+  const hoverHandler = (slug) => (event) => {
+    if (event.pointerType === 'mouse') {
+      setHoveredNavItem(slug);
+    }
+  };
   const location = useLocation();
 
   // The sort order lives in the URL (?sort=desc), so the nav can toggle it
@@ -72,7 +80,7 @@ const MainNavigation = () => {
           <ul>
             {LINKS.map(({ slug, label, to }) => (
               <NavItem key={slug} isHovered={hoveredNavItem === slug}>
-                <NavLink to={to} onMouseEnter={() => setHoveredNavItem(slug)}>
+                <NavLink to={to} onPointerEnter={hoverHandler(slug)}>
                   {label}
                 </NavLink>
               </NavItem>
@@ -86,7 +94,7 @@ const MainNavigation = () => {
                     search: `?sort=${isSortingAscending ? 'desc' : 'asc'}`,
                   }}
                   className={classes.sortLink}
-                  onMouseEnter={() => setHoveredNavItem('sort')}
+                  onPointerEnter={hoverHandler('sort')}
                 >
                   Sort {isSortingAscending ? 'Z–A' : 'A–Z'}
                   <motion.span

@@ -10,7 +10,7 @@ const HighlightedQuote =({ latin, text, author }) => {
   return (
     <figure className={classes.quote} {...glowHandlers}>
       {glowLayer}
-      <p>{latin}</p>
+      {latin && <p>{latin}</p>}
       <p>{text}</p>
       <figcaption>{author}</figcaption>
     </figure>

@@ -2,7 +2,11 @@
   display: grid;
   /* grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); */
   grid-gap: 1.4rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  /* 300px lets tablets fit two columns; 350px keeps wide screens roomy. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, clamp(300px, 25vw, 350px)), 1fr)
+  );
   list-style: none;
   margin: 0;
   padding: 0;
